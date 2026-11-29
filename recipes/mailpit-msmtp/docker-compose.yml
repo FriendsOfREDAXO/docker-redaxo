@@ -1,4 +1,3 @@
-version: "3"
 services:
 
   redaxo:
@@ -6,7 +5,7 @@ services:
     ports:
       - 80:80   # web server will use port 80 for http
     volumes:
-      - ./html:/var/www/html:cached   # sync web root with local folder `html`
+      - ./html:/var/www/html   # sync web root with local folder `html`
     depends_on:
       - db   # requires database container to be available
     environment:
@@ -26,15 +25,15 @@ services:
   db:
     image: mysql:8
     volumes:
-      - ./db:/var/lib/mysql:cached   # sync database with local folder `db`
+      - ./db:/var/lib/mysql   # sync database with local folder `db`
     environment:
       MYSQL_DATABASE: redaxo
       MYSQL_USER: redaxo
       MYSQL_PASSWORD: redaxo   # better not use for production!
       MYSQL_RANDOM_ROOT_PASSWORD: 'yes'   # better not use for production!
 
-  mailhog:
-    image: mailhog/mailhog
+  mailpit:
+    image: axllent/mailpit
     ports:
-      - 1025:1025   # mailhog will use port 1025 (for smtp)
-      - 8025:8025   # mailhog will use port 28025 (for its web interface)
+      - 1025:1025   # Mailpit receives mails on port 1025 (SMTP)
+      - 8025:8025   # Mailpit serves its web interface on port 8025
