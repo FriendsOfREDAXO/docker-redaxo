@@ -1,20 +1,11 @@
-version: "3"
 services:
 
-  nginx:
-    image: nginx:stable
+  redaxo:
+    build: ./docker/redaxo   # build folder for redaxo image
     ports:
       - 80:80   # web server will use port 80 for http
     volumes:
-      - ./nginx:/etc/nginx/conf.d   # sync nginx config with local folder `nginx`
-      - ./html:/var/www/html:cached   # sync web root with local folder `html`
-    depends_on:
-      - redaxo   # requires redaxo container to be available
-
-  redaxo:
-    image: friendsofredaxo/redaxo:5-php7.4-fpm
-    volumes:
-      - ./html:/var/www/html:cached   # sync web root with local folder `html`
+      - ./html:/var/www/html   # sync web root with local folder `html`
     depends_on:
       - db   # requires database container to be available
     environment:
@@ -32,11 +23,17 @@ services:
       REDAXO_ADMIN_PASSWORD: admin123   # better not use for production!
 
   db:
-    image: mariadb:10
+    image: mysql:8
     volumes:
-      - ./db:/var/lib/mysql:cached   # sync database with local folder `db`
+      - ./db:/var/lib/mysql   # sync database with local folder `db`
     environment:
       MYSQL_DATABASE: redaxo
       MYSQL_USER: redaxo
       MYSQL_PASSWORD: redaxo   # better not use for production!
       MYSQL_RANDOM_ROOT_PASSWORD: 'yes'   # better not use for production!
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - 1025:1025   # Mailpit receives mails on port 1025 (SMTP)
+      - 8025:8025   # Mailpit serves its web interface on port 8025

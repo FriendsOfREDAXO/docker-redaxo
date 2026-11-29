@@ -5,7 +5,7 @@ services:
     ports:
       - 80:80
     volumes:
-      - ./html:/var/www/html:cached
+      - ./html:/var/www/html
     depends_on:
       - db
     environment:
@@ -25,7 +25,7 @@ services:
   db:
     image: mysql:8
     volumes:
-      - ./db:/var/lib/mysql:cached
+      - ./db:/var/lib/mysql
     environment:
       MYSQL_DATABASE: redaxo
       MYSQL_USER: redaxo
