@@ -115,8 +115,8 @@ VOLUME /var/www/html
 
 # fetch REDAXO, validate checksum and extract to tmp folder
 RUN set -e; \
-  curl -fsSL --retry 3 -o redaxo.zip https://github.com/redaxo/redaxo/releases/download/5.21.6/redaxo_5.21.6.zip; \
-  echo "efc5f39151c52114700b040a075b93736e711921f846932966adb90e429e2dff *redaxo.zip" | sha256sum -c -; \
+  curl -fsSL --retry 3 -o redaxo.zip https://github.com/redaxo/redaxo/releases/download/5.21.7/redaxo_5.21.7.zip; \
+  echo "efeab1d8ba81d9c62def73953e2e2f45fa417eeb67ab0d63c83ec66213d8e22f *redaxo.zip" | sha256sum -c -; \
   unzip -oq redaxo.zip -d /usr/src/redaxo; \
   rm redaxo.zip; \
   chown -R www-data:www-data /usr/src/redaxo
