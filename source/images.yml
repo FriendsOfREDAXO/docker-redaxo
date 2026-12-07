@@ -5,19 +5,19 @@
 # `5-edge`  : latest REDAXO (even beta) + latest PHP version (even RC)
 #
 # How to get the SHA-256 checksum for a package:
-# `curl -Ls https://github.com/redaxo/redaxo/releases/download/5.21.6/redaxo_5.21.6.zip | shasum -a 256`
+# `curl -Ls https://github.com/redaxo/redaxo/releases/download/5.21.7/redaxo_5.21.7.zip | shasum -a 256`
 
 images:
   - name: "5-stable"
     tags:
       - "5-stable"
       - "5"
-    package-url: "https://github.com/redaxo/redaxo/releases/download/5.21.6/redaxo_5.21.6.zip"
-    package-sha: "efc5f39151c52114700b040a075b93736e711921f846932966adb90e429e2dff"
+    package-url: "https://github.com/redaxo/redaxo/releases/download/5.21.7/redaxo_5.21.7.zip"
+    package-sha: "efeab1d8ba81d9c62def73953e2e2f45fa417eeb67ab0d63c83ec66213d8e22f"
     php-version: "8.4"
   - name: "5-edge"
     tags:
       - "5-edge"
-    package-url: "https://github.com/redaxo/redaxo/releases/download/5.21.6/redaxo_5.21.6.zip"
-    package-sha: "efc5f39151c52114700b040a075b93736e711921f846932966adb90e429e2dff"
+    package-url: "https://github.com/redaxo/redaxo/releases/download/5.21.7/redaxo_5.21.7.zip"
+    package-sha: "efeab1d8ba81d9c62def73953e2e2f45fa417eeb67ab0d63c83ec66213d8e22f"
     php-version: "8.6"
