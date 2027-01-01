@@ -26,9 +26,9 @@ RUN set -eux; \
 # PIE (PHP Installer for Extensions) replaces PECL, which is no longer available in PHP 8.6
 # see https://github.com/php/pie
 # hint: PIE is only mounted for this step, so it is not part of the final image
-# hint: PIE is pinned to version 1.6.1; the digest is what Docker enforces, the tag is for documentation
+# hint: PIE is pinned to version 1.6.4; the digest is what Docker enforces, the tag is for documentation
 # to update, get the digest of the new version with `docker buildx imagetools inspect ghcr.io/php/pie:<version>-bin`
-RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.1-bin@sha256:2ca18ec63249ff2d8b9936afeea88ab2e9225041980c16b7ad99ce0fccb014a6,source=/pie,target=/usr/local/bin/pie \
+RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin@sha256:884a8acc7c2ead5091d93aa584d2af7f339ece214071c0abc80e0dae29093747,source=/pie,target=/usr/local/bin/pie \
   set -ex; \
   \
   # mark packages as being manually installed
@@ -67,12 +67,9 @@ RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.1-bin@sha256:2ca18ec63249ff2d8b99
     zip \
   ; \
   # install imagick via PIE (this also enables the extension)
-  # hint: the latest release (3.8.1) does not compile with PHP 8.6, so we pin the master branch to a commit that includes the fix
-  # TODO: switch to the next release (3.8.2 or later) as soon as it is available
-  # https://github.com/Imagick/imagick/issues/804
   # hint: use a temporary working directory for PIE and remove it and the Composer cache afterwards
   PIE_WORKING_DIRECTORY="$(mktemp -d)"; export PIE_WORKING_DIRECTORY; \
-  pie install --no-interaction "imagick/imagick:dev-master#55ed2e9fda264395636a2e27e51f31673f5566ab"; \
+  pie install --no-interaction "imagick/imagick:3.8.2"; \
   rm -rf "$PIE_WORKING_DIRECTORY" /root/.composer /tmp/pie_*; \
   \
   # reset apt-mark's "manual" list so that "purge --auto-remove" will remove all build dependencies
