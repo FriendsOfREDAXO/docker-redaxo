@@ -14,7 +14,7 @@ images:
       - "5"
     package-url: "https://github.com/redaxo/redaxo/releases/download/5.21.7/redaxo_5.21.7.zip"
     package-sha: "efeab1d8ba81d9c62def73953e2e2f45fa417eeb67ab0d63c83ec66213d8e22f"
-    php-version: "8.4"
+    php-version: "8.5"
   - name: "5-edge"
     tags:
       - "5-edge"
