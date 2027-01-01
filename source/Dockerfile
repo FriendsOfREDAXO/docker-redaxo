@@ -67,12 +67,9 @@ RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.1-bin@sha256:2ca18ec63249ff2d8b99
     zip \
   ; \
   # install imagick via PIE (this also enables the extension)
-  # hint: the latest release (3.8.1) does not compile with PHP 8.6, so we pin the master branch to a commit that includes the fix
-  # TODO: switch to the next release (3.8.2 or later) as soon as it is available
-  # https://github.com/Imagick/imagick/issues/804
   # hint: use a temporary working directory for PIE and remove it and the Composer cache afterwards
   PIE_WORKING_DIRECTORY="$(mktemp -d)"; export PIE_WORKING_DIRECTORY; \
-  pie install --no-interaction "imagick/imagick:dev-master#55ed2e9fda264395636a2e27e51f31673f5566ab"; \
+  pie install --no-interaction "imagick/imagick:3.8.2"; \
   rm -rf "$PIE_WORKING_DIRECTORY" /root/.composer /tmp/pie_*; \
   \
   # reset apt-mark's "manual" list so that "purge --auto-remove" will remove all build dependencies
